@@ -1,0 +1,23 @@
+###Variables @
+
+@url = http://localhost:3010/api/v1
+@type = fire
+
+###random pokemon
+GET {{url}}/random-pokemon
+
+### get pokemon by ID
+GET {{url}}/pokemon/3
+
+###get random pokemon by type
+GET {{url}}/random-pokemon/{{type}}
+
+###add new pokemon
+POST {{url}}/add
+Content-Type: application/json
+
+{
+     "id": 11,
+     "name": "Metapod",
+     "type": "Bug"
+}
