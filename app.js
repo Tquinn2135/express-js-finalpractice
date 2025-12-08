@@ -6,10 +6,6 @@ const app = express()
 //port
 const port = 3010
 
-//add path module and root of the static file
-const path = require('path')
-const root = path.join(__dirname, 'public')
-
 const pokemon = [
      { id: 1, name: 'Bulbasaur', type: 'Grass' },
      { id: 2, name: 'Ivysaur', type: 'Grass' },
@@ -28,22 +24,23 @@ app.use(express.json())
 //allow us to respond wit static webpages
 app.use(express.static('public'))
 
-//updated the root route to serve a html file
-app.get('/', (req, res) => {
-     res.sendFile('index.html', { root })
-})
+//attach endpoints
+app.use(require('./routes/static'))
 
-app.get('/pokemon/:id', (req, res) => {
-     res.sendFile('index.html', { root })
-})
-
-app.get('/type/:type', (req, res) => {
-     res.sendFile('index.html', { root })
-})
-
-app.get('/api/v1/random-pokemon', (req, res) => {
+app.get('/api/v1/pokemon/random', (req, res) => {
      const r = Math.floor(Math.random()* 9)
      res.send(pokemon[r])
+})
+
+app.post('/api/v1/pokemon/add', (req, res) => {
+     const { id, name, type } = req.body
+     console.log({ id, name, type })
+
+     const found = pokemon.find(p => p.id.toString() === id.toString())
+     if(found) res.send({error: {message: `Pokemon with the id:${id} already exists!`}}) 
+          else pokemon.push({ id, name, type })
+     res.send('testing')
+
 })
 
 app.get('/api/v1/pokemon/:id', (req, res) => {
@@ -53,23 +50,12 @@ app.get('/api/v1/pokemon/:id', (req, res) => {
      else res.send({error: { message: `Could not find pokemon with id: ${id}`}})
 })
 
-app.get('/api/v1/random-pokemon/:type', (req, res) => {
+app.get('/api/v1/pokemon/random/:type', (req, res) => {
      const { type } = req.params
      const found = pokemon.filter(p => p.type.toLowerCase() === type.toLowerCase())
      const r = Math.floor(Math.random()* found.length)
      if(found.length > 0) res.send(found[r])
           else res.send({error: { message: `Could not find pokemon with type: ${type}`}})
-})
-
-app.post('/api/v1/add', (req, res) => {
-     const { id, name, type } = req.body
-     console.log({ id, name, type })
-
-     const found = pokemon.find(p => p.id.toString() === id.toString())
-     if(found) res.send({error: {message: `Pokemon with the id:${id} already exists!`}}) 
-          else pokemon.push({ id, name, type })
-     res.send('testing')
-
 })
 
 app.listen(port, () => console.log(`http://localhost:${port}/`))
