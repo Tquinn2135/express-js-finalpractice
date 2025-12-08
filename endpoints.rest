@@ -1,23 +1,36 @@
 ###Variables @
 
 @url = http://localhost:3010/api/v1
-@type = fire
+@type = Grass
+
+@id = 6936fd3e27c54c400935ab22
+
+@name = bulbasaur
+
+###get all pokemon
+GET {{url}}/pokemon/
+
+###get pokemon by name
+GET {{url}}/pokemon/byName/{{name}}
+
+###get pokemon by object ID
+GET {{url}}/pokemon/byId/{{id}}
 
 ###random pokemon
-GET {{url}}/random-pokemon
+GET {{url}}/pokemon/random
 
 ### get pokemon by ID
 GET {{url}}/pokemon/3
 
 ###get random pokemon by type
-GET {{url}}/random-pokemon/{{type}}
+GET {{url}}/pokemon/random/{{type}}
 
 ###add new pokemon
-POST {{url}}/add
+POST {{url}}/pokemon/add
 Content-Type: application/json
 
 {
-     "id": 11,
-     "name": "Metapod",
-     "type": "Bug"
+     "number": 6,
+     "name": "Charizard",
+     "type": "Fire"
 }
